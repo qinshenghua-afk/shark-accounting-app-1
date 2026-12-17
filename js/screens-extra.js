@@ -285,11 +285,13 @@ window.SharkApp = window.SharkApp || {};
     return `
       ${subHeader("账单搜索", `<span class="status-pill" id="bill-search-count">${filtered.length}笔匹配</span>`)}
       <div class="screen-pad">
-        <div class="neo-card" style="padding:8px 12px;display:flex;align-items:center;gap:8px;border-radius:14px">
-          ${ns.icon("search", 18)}
-          <input id="bill-search-input" type="text" value="${ns.escapeHtml(state.searchQuery)}" placeholder="输入中文关键词：拿铁 / 房租 / 支付宝..." style="border:none;outline:none;flex:1;font-size:13.5px;background:transparent" />
-          <button id="clear-search-btn" style="font-size:11px;color:#74736B;font-weight:700;${state.searchQuery ? "" : "display:none"}">清空</button>
-        </div>
+        <form class="neo-card search-bar-card" id="bill-search-form" action="javascript:void(0)" autocomplete="off">
+          <label for="bill-search-input" class="search-bar-label" id="bill-search-label">
+            ${ns.icon("search", 18)}
+            <input id="bill-search-input" class="search-bar-input" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${ns.escapeHtml(state.searchQuery)}" placeholder="点击输入中文关键词：拿铁 / 房租 / 支付宝..." />
+          </label>
+          <button type="button" id="clear-search-btn" class="search-clear-btn" style="${state.searchQuery ? "" : "display:none"}">清空</button>
+        </form>
 
         <div style="font-size:12px;font-weight:700;margin:14px 0 8px">热门筛选标签</div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">

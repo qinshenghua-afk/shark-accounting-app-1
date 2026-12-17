@@ -97,6 +97,8 @@ window.SharkApp = window.SharkApp || {};
     }
 
     // Bind live Chinese IME-safe search input without recreating the input DOM node
+    const searchForm = document.getElementById("bill-search-form");
+    const searchLabel = document.getElementById("bill-search-label");
     const searchInput = document.getElementById("bill-search-input");
     const clearSearch = document.getElementById("clear-search-btn");
     const updateSearchResultsOnly = () => {
@@ -108,6 +110,21 @@ window.SharkApp = window.SharkApp || {};
       if (cntEl) cntEl.textContent = filtered.length + "笔匹配";
       if (clearSearch) clearSearch.style.display = state.searchQuery ? "" : "none";
     };
+    if (searchForm && searchInput) {
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.searchQuery = searchInput.value;
+        updateSearchResultsOnly();
+        searchInput.blur();
+      });
+    }
+    if (searchLabel && searchInput) {
+      searchLabel.addEventListener("click", () => {
+        if (document.activeElement !== searchInput) {
+          searchInput.focus();
+        }
+      });
+    }
     if (searchInput) {
       let composing = false;
       searchInput.addEventListener("compositionstart", () => {
@@ -175,13 +192,18 @@ window.SharkApp = window.SharkApp || {};
     }
 
     if (t.dataset.nav) {
-      return ns.store.navigate(t.dataset.nav, {
+      const targetScreen = t.dataset.nav;
+      ns.store.navigate(targetScreen, {
         tab: t.dataset.tab,
         category: t.dataset.cat,
         day: t.dataset.day ? Number(t.dataset.day) : undefined,
         billId: t.dataset.billId,
         analyticsTab: t.dataset.analytics
       });
+      if (targetScreen === "billSearch") {
+        document.getElementById("bill-search-input")?.focus();
+      }
+      return;
     }
     if (t.dataset.selectDay) {
       st.selectedDay = Number(t.dataset.selectDay);
