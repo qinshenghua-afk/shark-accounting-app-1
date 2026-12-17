@@ -96,25 +96,42 @@ window.SharkApp = window.SharkApp || {};
       }
     }
 
-    // Bind live search input if present without losing cursor focus
+    // Bind live Chinese IME-safe search input without recreating the input DOM node
     const searchInput = document.getElementById("bill-search-input");
-    if (searchInput) {
-      searchInput.oninput = (e) => {
-        state.searchQuery = e.target.value;
-        const caret = e.target.selectionStart;
-        renderApp();
-        const nextInput = document.getElementById("bill-search-input");
-        if (nextInput) {
-          nextInput.focus();
-          nextInput.setSelectionRange(caret, caret);
-        }
-      };
-    }
     const clearSearch = document.getElementById("clear-search-btn");
+    const updateSearchResultsOnly = () => {
+      const latestMetrics = ns.store.getMetrics();
+      const filtered = ns.getFilteredSearchBills(state, latestMetrics);
+      const resEl = document.getElementById("bill-search-results");
+      const cntEl = document.getElementById("bill-search-count");
+      if (resEl) resEl.innerHTML = ns.renderBillSearchResultsHtml(filtered);
+      if (cntEl) cntEl.textContent = filtered.length + "笔匹配";
+      if (clearSearch) clearSearch.style.display = state.searchQuery ? "" : "none";
+    };
+    if (searchInput) {
+      let composing = false;
+      searchInput.addEventListener("compositionstart", () => {
+        composing = true;
+      });
+      searchInput.addEventListener("compositionend", (e) => {
+        composing = false;
+        state.searchQuery = e.target.value;
+        updateSearchResultsOnly();
+      });
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        if (e.isComposing || composing) return;
+        updateSearchResultsOnly();
+      });
+    }
     if (clearSearch) {
       clearSearch.onclick = () => {
         state.searchQuery = "";
-        renderApp();
+        if (searchInput) {
+          searchInput.value = "";
+          searchInput.focus();
+        }
+        updateSearchResultsOnly();
       };
     }
 

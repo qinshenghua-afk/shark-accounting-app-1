@@ -247,21 +247,32 @@ window.SharkApp = window.SharkApp || {};
     `;
   };
 
-  // Bill Search (208:43)
-  ns.renderBillSearch = function (state, metrics) {
+  // Bill Search (208:43) — IME-safe live Chinese search
+  ns.getFilteredSearchBills = function (state, metrics) {
     const q = (state.searchQuery || "").trim().toLowerCase();
     const f = state.searchFilter || "all";
-    const filtered = metrics.monthBills.filter(b => {
+    return metrics.monthBills.filter(b => {
       if (f === "food" && b.category !== "餐饮") return false;
       if (f === "alipay" && b.account !== "支付宝") return false;
       if (f === "wechat" && b.account !== "微信支付") return false;
       if (f === "large" && b.amount <= 200) return false;
       if (q) {
-        const hay = `${b.title} ${b.category} ${b.account} ${b.amount}`.toLowerCase();
+        const hay = `${b.title} ${b.category} ${b.account} ${b.mood || ""} ${b.amount}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+  };
+
+  ns.renderBillSearchResultsHtml = function (filtered) {
+    return filtered.length
+      ? filtered.map(b => ns.renderBillRow(b, { showDate: true })).join("")
+      : `<div style="padding:24px;text-align:center;font-size:12.5px;color:#74736B">没有找到匹配的账单</div>`;
+  };
+
+  ns.renderBillSearch = function (state, metrics) {
+    const f = state.searchFilter || "all";
+    const filtered = ns.getFilteredSearchBills(state, metrics);
 
     const tags = [
       { id: "all", label: `全部 ${metrics.monthBills.length}笔`, bg: "#FFD43B" },
@@ -272,12 +283,12 @@ window.SharkApp = window.SharkApp || {};
     ];
 
     return `
-      ${subHeader("账单搜索", `<span class="status-pill">${filtered.length}笔匹配</span>`)}
+      ${subHeader("账单搜索", `<span class="status-pill" id="bill-search-count">${filtered.length}笔匹配</span>`)}
       <div class="screen-pad">
         <div class="neo-card" style="padding:8px 12px;display:flex;align-items:center;gap:8px;border-radius:14px">
           ${ns.icon("search", 18)}
-          <input id="bill-search-input" type="text" value="${ns.escapeHtml(state.searchQuery)}" placeholder="输入关键词：拿铁 / 房租 / 支付宝..." style="border:none;outline:none;flex:1;font-size:13.5px;background:transparent" />
-          ${state.searchQuery ? `<button id="clear-search-btn" style="font-size:11px;color:#74736B;font-weight:700">清空</button>` : ""}
+          <input id="bill-search-input" type="text" value="${ns.escapeHtml(state.searchQuery)}" placeholder="输入中文关键词：拿铁 / 房租 / 支付宝..." style="border:none;outline:none;flex:1;font-size:13.5px;background:transparent" />
+          <button id="clear-search-btn" style="font-size:11px;color:#74736B;font-weight:700;${state.searchQuery ? "" : "display:none"}">清空</button>
         </div>
 
         <div style="font-size:12px;font-weight:700;margin:14px 0 8px">热门筛选标签</div>
@@ -288,10 +299,8 @@ window.SharkApp = window.SharkApp || {};
         </div>
 
         <div style="font-size:12px;font-weight:700;margin-bottom:8px">匹配账单 (已核对)</div>
-        <section class="neo-card">
-          ${filtered.length
-            ? filtered.map(b => ns.renderBillRow(b, { showDate: true })).join("")
-            : `<div style="padding:24px;text-align:center;font-size:12.5px;color:#74736B">没有找到匹配的账单</div>`}
+        <section class="neo-card" id="bill-search-results">
+          ${ns.renderBillSearchResultsHtml(filtered)}
         </section>
       </div>
     `;

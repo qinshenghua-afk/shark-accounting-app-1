@@ -432,21 +432,23 @@ window.SharkApp = window.SharkApp || {};
       <div class="screen-pad with-nav">
         <section class="neo-card yellow" style="padding:15px 16px">
           <div class="hero-decor-circle bottom-left"></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2">
             <div style="min-width:0;flex:1">
               <div style="font-size:12px;font-weight:700">6月 · 还可以花</div>
               <div class="num-font" style="font-size:29px;font-weight:800;margin:4px 0">¥ ${ns.store.formatMoney(metrics.remainingBudget, false)}</div>
               <div style="font-size:11.5px;color:#292735">总预算 ¥${ns.store.formatMoney(state.monthlyBudget, false)}</div>
             </div>
-            ${ns.renderDonutChart(slices, "已用", pctText, 110)}
+            <div style="position:relative;z-index:1;flex-shrink:0">
+              ${ns.renderDonutChart(slices, "已用", pctText, 110)}
+            </div>
           </div>
-          <div style="height:1px;background:#E4BD3B;margin:12px 0 10px"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end">
-            <div>
+          <div style="height:1px;background:#E4BD3B;margin:12px 0 10px;position:relative;z-index:2"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;position:relative;z-index:6">
+            <div style="position:relative;z-index:6">
               <div style="font-size:11px;color:#292735">剩余 ${metrics.remainingDays} 天</div>
               <div style="font-size:11px;font-weight:700;margin-top:4px">${statusText}</div>
             </div>
-            <div>
+            <div style="position:relative;z-index:8;text-align:right">
               <div style="font-size:11px;color:#292735">日均可花</div>
               <div class="num-font" style="font-size:20px;font-weight:800;margin-top:2px">¥${ns.store.formatMoney(metrics.dailyAllowance)}</div>
             </div>

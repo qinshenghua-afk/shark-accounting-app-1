@@ -333,6 +333,10 @@ button {
 .mascot-sticker.tilted-left { transform: rotate(-6deg); }
 
 /* Home Hero */
+.neo-card.yellow > *:not(.hero-decor-circle) {
+  position: relative;
+  z-index: 2;
+}
 .hero-decor-circle {
   position: absolute;
   width: 112px;
@@ -342,6 +346,7 @@ button {
   right: -22px;
   top: -30px;
   pointer-events: none;
+  z-index: 0;
 }
 .hero-decor-circle.bottom-left {
   width: 64px;
@@ -1025,14 +1030,14 @@ button {
   top: 34px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--ink-primary);
-  color: #FFFDF1;
-  padding: 8px 14px;
+  background: #FFF5D5;
+  color: var(--ink-primary);
+  padding: 9px 16px;
   border-radius: 99px;
-  border: 1.5px solid var(--brand-yellow);
-  box-shadow: 2px 2px 0 var(--ink-primary);
+  border: 1.8px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--ink-primary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   white-space: nowrap;
   z-index: 80;
 }
