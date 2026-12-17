@@ -64,7 +64,9 @@ button {
   .phone-shell {
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     max-height: 100vh;
+    max-height: 100dvh;
     border: none;
     border-radius: 0;
     box-shadow: none;
@@ -704,14 +706,17 @@ button {
 }
 
 /* Pre-Calc Dock + 5x4 Calculator Drawer */
-.calc-dock {
-  position: sticky;
-  bottom: 0;
-  left: 0;
-  right: 0;
+#keypad-root {
+  flex-shrink: 0;
   z-index: 25;
-  background: linear-gradient(180deg, rgba(255,250,233,0) 0%, var(--bg-page) 14px);
-  padding-top: 8px;
+  background: var(--bg-page);
+}
+#keypad-root.hidden {
+  display: none;
+}
+.calc-dock {
+  background: var(--bg-page);
+  padding-top: 6px;
 }
 .precalc-row {
   display: grid;

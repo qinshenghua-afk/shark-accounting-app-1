@@ -72,6 +72,18 @@ window.SharkApp = window.SharkApp || {};
     }
     root.innerHTML = html;
     ns.shouldAnimateCharts = false;
+
+    const keypadRoot = document.getElementById("keypad-root");
+    if (keypadRoot) {
+      if (state.screen === "quickAdd" && state.draft.keyboardOpen) {
+        keypadRoot.innerHTML = ns.renderQuickKeypad(state);
+        keypadRoot.classList.remove("hidden");
+      } else {
+        keypadRoot.innerHTML = "";
+        keypadRoot.classList.add("hidden");
+      }
+    }
+
     renderNav(state);
 
     if (modalRoot) {

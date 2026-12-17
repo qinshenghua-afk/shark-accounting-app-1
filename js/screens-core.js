@@ -340,46 +340,50 @@ window.SharkApp = window.SharkApp || {};
           </div>
         ` : ""}
       </div>
+    `;
+  };
 
-      ${d.keyboardOpen ? `
-        <div class="calc-dock">
-          <div class="precalc-row">
-            <div class="precalc-card">
-              <div class="precalc-sub">键盘预运算 · 点完成输入账单</div>
-              <div class="precalc-main">
-                <span class="precalc-expr">${escapeHtml(d.kpExprText)}</span>
-                <span class="precalc-res">${escapeHtml(d.kpPreviewText)}</span>
-              </div>
+  ns.renderQuickKeypad = function (state) {
+    const d = state.draft;
+    if (!d.keyboardOpen) return "";
+    return `
+      <div class="calc-dock">
+        <div class="precalc-row">
+          <div class="precalc-card">
+            <div class="precalc-sub">键盘预运算 · 点完成输入账单</div>
+            <div class="precalc-main">
+              <span class="precalc-expr">${escapeHtml(d.kpExprText)}</span>
+              <span class="precalc-res">${escapeHtml(d.kpPreviewText)}</span>
             </div>
-            <button class="collapse-kp-btn" data-kp="close">收起 ${ns.icon("chev-down", 12)}</button>
           </div>
-          <div class="keypad-sheet">
-            <button class="kp-key op" data-kp="/">÷</button>
-            <button class="kp-key op" data-kp="*">×</button>
-            <button class="kp-key op" data-kp="-">−</button>
-            <button class="kp-key plus" data-kp="+">＋</button>
-
-            <button class="kp-key" data-kp="1">1</button>
-            <button class="kp-key" data-kp="2">2</button>
-            <button class="kp-key" data-kp="3">3</button>
-            <button class="kp-key clear" data-kp="clear">清空</button>
-
-            <button class="kp-key" data-kp="4">4</button>
-            <button class="kp-key" data-kp="5">5</button>
-            <button class="kp-key" data-kp="6">6</button>
-            <button class="kp-key eq" data-kp="=">＝</button>
-
-            <button class="kp-key" data-kp="7">7</button>
-            <button class="kp-key" data-kp="8">8</button>
-            <button class="kp-key" data-kp="9">9</button>
-            <button class="kp-key done" data-kp="done"><span>完成</span>${ns.icon("check", 20)}</button>
-
-            <button class="kp-key" data-kp=".">.</button>
-            <button class="kp-key" data-kp="0">0</button>
-            <button class="kp-key dz" data-kp="00">00</button>
-          </div>
+          <button class="collapse-kp-btn" data-kp="close">收起 ${ns.icon("chev-down", 12)}</button>
         </div>
-      ` : ""}
+        <div class="keypad-sheet">
+          <button class="kp-key op" data-kp="/">÷</button>
+          <button class="kp-key op" data-kp="*">×</button>
+          <button class="kp-key op" data-kp="-">−</button>
+          <button class="kp-key plus" data-kp="+">＋</button>
+
+          <button class="kp-key" data-kp="1">1</button>
+          <button class="kp-key" data-kp="2">2</button>
+          <button class="kp-key" data-kp="3">3</button>
+          <button class="kp-key clear" data-kp="clear">清空</button>
+
+          <button class="kp-key" data-kp="4">4</button>
+          <button class="kp-key" data-kp="5">5</button>
+          <button class="kp-key" data-kp="6">6</button>
+          <button class="kp-key eq" data-kp="=">＝</button>
+
+          <button class="kp-key" data-kp="7">7</button>
+          <button class="kp-key" data-kp="8">8</button>
+          <button class="kp-key" data-kp="9">9</button>
+          <button class="kp-key done" data-kp="done"><span>完成</span>${ns.icon("check", 20)}</button>
+
+          <button class="kp-key" data-kp=".">.</button>
+          <button class="kp-key" data-kp="0">0</button>
+          <button class="kp-key dz" data-kp="00">00</button>
+        </div>
+      </div>
     `;
   };
 
