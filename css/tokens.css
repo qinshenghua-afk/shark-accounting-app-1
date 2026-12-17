@@ -1,0 +1,45 @@
+/* Shark Accounting — Memphis Neubrutalist Design Tokens from Figma XRKE68t1BU4JBEyVa9QmcS */
+:root {
+  --bg-page: #FFFAE9;
+  --bg-card: #FFFFFF;
+  --bg-cream: #FFFCF1;
+  --bg-butter: #FFF5D5;
+  --bg-soft-yellow: #FFF3C4;
+  --bg-backdrop: #F4ECD6;
+
+  --brand-yellow: #FFD43B;
+  --brand-coral: #FF6B4A;
+  --brand-coral-glow: #FF845A;
+  --brand-peach: #FFA687;
+  --brand-mint: #9EE5D1;
+  --brand-mint-key: #86DCCD;
+  --brand-lavender: #C9BAFA;
+  --brand-lavender-soft: #E9E2FF;
+  --brand-pink: #FFAFCC;
+  --brand-pink-key: #FF9FC6;
+
+  --ink-primary: #23202E;
+  --ink-strong: #282824;
+  --ink-border: #3D382D;
+  --ink-heading: #292735;
+  --ink-muted: #74736B;
+  --ink-gold-dark: #967615;
+  --line-soft: #EAE7DF;
+
+  --border-card: 1.5px solid var(--ink-border);
+  --border-pill: 1.2px solid var(--ink-border);
+  --border-fab: 2.5px solid var(--ink-primary);
+
+  --shadow-card: 3px 3px 0px 0px var(--ink-border);
+  --shadow-sm: 2px 2px 0px 0px var(--ink-border);
+  --shadow-fab: 4px 4px 0px 0px var(--ink-primary);
+
+  --radius-phone: 30px;
+  --radius-card: 14px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-num: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

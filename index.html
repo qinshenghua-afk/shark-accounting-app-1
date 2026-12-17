@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鲨鱼记账 · Shark Accounting</title>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <div class="phone-shell" id="phone-shell">
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time" id="status-time">9:41</span>
+        <div class="status-indicators">
+          <div class="signal-bars">
+            <span class="bar b1"></span>
+            <span class="bar b2"></span>
+            <span class="bar b3"></span>
+            <span class="bar b4"></span>
+          </div>
+          <div class="battery">
+            <div class="battery-fill"></div>
+          </div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+
+      <main class="screen-stage" id="app-root" aria-live="polite"></main>
+
+      <nav class="bottom-nav hidden" id="bottom-nav" aria-label="主导航"></nav>
+
+      <div class="modal-backdrop hidden" id="modal-root" role="dialog" aria-modal="true"></div>
+      <div class="toast-banner hidden" id="toast-root" role="status"></div>
+    </div>
+  </div>
+
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/charts.js"></script>
+  <script defer src="./js/screens-core.js"></script>
+  <script defer src="./js/screens-extra.js"></script>
+  <script defer src="./js/modals.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
